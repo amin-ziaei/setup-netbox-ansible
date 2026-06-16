@@ -1,0 +1,7 @@
+---
+- name: Generate docker-compose.yaml file
+  ansible.builtin.template:
+    src: docker-compose.yaml.j2
+    dest: "{{ netbox_project_dir }}/docker-compose.yaml"
+    mode: "0644"
+  notify: restart netbox

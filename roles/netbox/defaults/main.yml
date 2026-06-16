@@ -1,0 +1,24 @@
+---
+# Default values for the netbox role (used when not set in group_vars)
+
+netbox_project_dir: /opt/netbox-docker
+netbox_image: "netboxcommunity/netbox:latest"
+netbox_http_port: 9000
+
+postgres_mode: "compose"          # compose | external (database mode)
+postgres_image: "postgres:15-alpine"
+
+db_name: netbox
+db_user: netbox
+db_password: "changeme"
+db_wait_timeout: 30
+
+external_db_host: "127.0.0.1"
+external_db_port: 5432
+
+redis_image: "redis:7-alpine"
+redis_password: "changeme"
+
+netbox_allowed_hosts: "*"
+netbox_secret_key: "please-change-this-secret-key"
+netbox_superuser_api_token: ""

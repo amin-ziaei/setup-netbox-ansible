@@ -1,0 +1,7 @@
+---
+- name: Deploy NetBox with Docker Compose
+  hosts: netbox
+  become: true
+  gather_facts: true
+  roles:
+    - role: netbox

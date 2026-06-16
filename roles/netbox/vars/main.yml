@@ -1,0 +1,6 @@
+---
+# Compute the database host based on the selected mode:
+#   - compose  -> use the internal "postgres" service
+#   - external -> use the external_db_host value
+db_host_effective: "{{ 'postgres' if postgres_mode == 'compose' else external_db_host }}"
+db_port_effective: "{{ 5432 if postgres_mode == 'compose' else external_db_port }}"
